@@ -8,7 +8,7 @@ MSc Computer Science with Project Management, University of Bedfordshire (UK) �
 I build reproducible AI methods for clinical problems: **brain imaging** (MRI and CT) and **ECG-based cardiovascular risk prediction**. I care about honest evaluation (patient-level splits, calibration, subgroup performance), so that models work for new patients, not just on benchmarks.
 
 - 🧠 Finished a **multi-task brain tumour model** (segmentation and tumour type) with a paper-style write-up
-- 🩸 Training **brain haemorrhage segmentation on head CT** (2D now; 3D models and VR viewing on a second branch)
+- 🩸 Trained a **brain haemorrhage segmentation model on head CT** (2D results below; 3D and VR code on a second branch)
 - 🫀 Starting a supervised research paper on **hidden atrial fibrillation after stroke** from sinus-rhythm ECG (MIMIC-IV)
 - 🎓 Background: B.Tech in Computer Science · Data Science internship
 
@@ -37,7 +37,7 @@ One network outlines the tumour **and** predicts its type (meningioma, glioma, p
 
 Finds bleeding on head CT and measures it: **volume in mL, side, slices affected**. Trained on the public **BHSD** dataset (192 expert-labelled scans), split by scan.
 
-- **`master` (2D):** U-Net++ on EfficientNet-B3 with brain, subdural and bone CT windows as input; runs on a Colab T4. Early results: slice sensitivity 0.87 and bleed volume correlation r = 0.83 after 2 epochs; full training in progress
+- **`master` (2D):** U-Net++ on EfficientNet-B3 with brain, subdural and bone CT windows as input; runs on a Colab T4. Results on 30 held-out scans: **3D Dice 0.628 (median 0.756)**, bleed volume correlation r = 0.90, slice sensitivity 0.756, specificity 0.965. Main weakness: bleeds under 5 mL
 - **`3d` branch:** SegResNet, SwinUNETR and nnU-Net-style 3D models; bleeds exported as 3D models (`.glb`) and viewed in **VR on a Meta Quest** (WebXR) or 3D Slicer
 - Edema and midline shift: code ready, awaiting labelled data
 
